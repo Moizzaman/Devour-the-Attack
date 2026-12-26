@@ -3,17 +3,17 @@
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:050505,40:1a002b,80:4a0000,100:8b0000&height=230&section=header&text=COUNTER%20THE%20CURSE&fontSize=54&fontColor=00ffcc&animation=fadeIn&fontAlignY=38&desc=3D%20Horror%20Cybersecurity%20Escape%20Room%20%7C%20BreachQuest&descAlignY=60&descSize=19" width="100%" />
 
   <!-- Animated Typing Terminal Subtitle -->
-  <a href="https://moizzaman.github.io/YOUR-NEW-REPO-NAME/">
+  <a href="https://Moizzaman.github.io/Devour-the-Attack/">
     <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=21&duration=2800&pause=700&color=00FFCC&center=true&vCenter=true&width=720&lines=%3E+INITIATING+BREACHQUEST+PROTOCOL...;%3E+Decrypt+the+clues.+Survive+the+night.;%3E+Built+with+Three.js%2C+HTML5%2C+CSS3+%26+JS;%3E+Can+you+counter+the+curse+in+time%3F" alt="Typing SVG" />
   </a>
 
   <br/><br/>
 
   <!-- Interactive Action Badges -->
-  <a href="https://moizzaman.github.io/YOUR-NEW-REPO-NAME/">
+  <a href="https://Moizzaman.github.io/Devour-the-Attack/">
     <img src="https://img.shields.io/badge/▶_PLAY_LIVE_DEMO-00ffcc?style=for-the-badge&logo=googlechrome&logoColor=black" />
   </a>
-  <a href="https://github.com/Moizzaman/YOUR-NEW-REPO-NAME">
+  <a href="https://github.com/Moizzaman/Devour-the-Attack">
     <img src="https://img.shields.io/badge/STATUS-ACTIVE_DEPLOYMENT-ff2a6d?style=for-the-badge&logo=statuspage&logoColor=white" />
   </a>
   <br/>
