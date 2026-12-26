@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COUNTER THE CURSE // PACIFY FARM RITUAL</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="crt-overlay"></div>
+  <div id="terror-vignette"></div>
+
+  <!-- SUDDEN JUMPSCARE FLASH -->
+  <div id="jumpscare-screen" class="hidden">
+    <canvas id="jumpscare-canvas"></canvas>
+  </div>
+
+  <!-- CULT RITUAL TITLE SCREEN WITH BACKGROUND VIDEO -->
+  <section id="title-screen" class="screen active">
+    <video
+      id="title-bg-video"
+      src="119266-717347129_medium.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+    ></video>
+    <div class="title-video-dim"></div>
+
+    <div class="title-overlay">
+      <div class="sigil-tag">&#9768; BLACKWOOD FARM // CONTAINMENT RITUAL</div>
+      <h1 class="curse-title" data-text="COUNTER THE CURSE">COUNTER THE CURSE</h1>
+      <div class="menu-actions">
+        <button id="btn-start" class="ritual-btn primary">BEGIN RITUAL</button>
+        <button id="btn-find" class="ritual-btn">THE COVEN // TEAM</button>
+        <button id="btn-audio" type="button" class="ritual-btn">SOUND: CLICK TO ENABLE</button>
+      </div>
+      <div class="key-bar">
+        <span>[WASD] WALK</span>
+        <span>[SHIFT] SPRINT</span>
+        <span>[F] LANTERN</span>
+        <span>[E] READ RELIC / BANISH ALTAR</span>
+        <span>[J] TEST SCARE</span>
+        <span>[H] TEAM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIEGETIC HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-pill" id="hud-room">FARMSTEAD YARD</div>
+      <div class="hud-pill center" id="hud-nodes">0 / 5 ALTARS BANISHED</div>
+      <div class="hud-pill dread-pill" id="hud-dread">PRESENCE: UNSEEN</div>
+    </div>
+
+    <div id="crosshair"></div>
+    <div id="interact-prompt" class="hidden">[E] INSPECT</div>
+
+    <div class="hud-bottom">
+      <div class="vital">
+        <span>STAMINA</span>
+        <div class="track"><div id="stam-bar"></div></div>
+      </div>
+      <div class="vital">
+        <span>LANTERN</span>
+        <div class="track"><div id="bat-bar"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLUE PARCHMENT MODAL -->
+  <div id="clue-modal" class="modal hidden">
+    <div class="modal-card clue-card">
+      <div class="modal-top">
+        <span id="clue-tag">RELIC</span>
+        <button id="btn-close-clue" class="x-btn">X</button>
+      </div>
+      <h2 id="clue-title">SCROLL</h2>
+      <pre id="clue-body"></pre>
+    </div>
+  </div>
+
+  <!-- RITUAL ALTAR PUZZLE MODAL -->
+  <div id="terminal-modal" class="modal hidden">
+    <div class="modal-card term-card">
+      <div class="modal-top">
+        <span id="term-tag">ALTAR</span>
+        <button id="btn-close-term" class="x-btn">X</button>
+      </div>
+      <h2 id="term-title">SEAL</h2>
+      <div id="term-question" class="q-box"></div>
+
+      <!-- CAESAR SHIFT TOOLBOX (SHOWN FOR CIPHER ALTAR) -->
+      <div id="cipher-toolbox" class="cipher-box hidden">
+        <div class="cipher-header">
+          <span>CIPHER SHIFT TOOLBOX</span>
+          <span id="cipher-shift-label">SHIFT: 0</span>
+        </div>
+        <div class="shift-controls">
+          <button type="button" class="shift-btn" data-shift="-5">-5</button>
+          <button type="button" class="shift-btn" data-shift="-4">-4</button>
+          <button type="button" class="shift-btn" data-shift="-3">-3</button>
+          <button type="button" class="shift-btn" data-shift="-2">-2</button>
+          <button type="button" class="shift-btn" data-shift="-1">-1</button>
+          <button type="button" class="shift-btn active-shift" data-shift="0">0</button>
+          <button type="button" class="shift-btn" data-shift="1">+1</button>
+          <button type="button" class="shift-btn" data-shift="2">+2</button>
+          <button type="button" class="shift-btn" data-shift="3">+3</button>
+          <button type="button" class="shift-btn" data-shift="4">+4</button>
+          <button type="button" class="shift-btn" data-shift="5">+5</button>
+        </div>
+        <div class="cipher-preview-row">
+          <span>CIPHER: <strong id="cipher-source-word">F X U V H</strong></span>
+          <span>RESULT: <strong id="cipher-output-word">F X U V H</strong></span>
+          <button type="button" id="btn-use-cipher" class="use-cipher-btn">USE WORD</button>
+        </div>
+      </div>
+
+      <form id="term-form">
+        <input type="text" id="term-input" autocomplete="off" placeholder="ENTER THE RELIC ANSWER..." />
+        <button type="submit" class="ritual-btn primary">BANISH</button>
+      </form>
+      <div id="term-feedback"></div>
+    </div>
+  </div>
+
+  <!-- ENDING DOOR CINEMATIC + SCATTER-ROTATE "THE END" OVERLAY -->
+  <div id="ending-cinematic-modal" class="hidden">
+    <video id="ending-cinematic-video" src="28237-368501613_medium.mp4" playsinline></video>
+    <div id="the-end-overlay" class="hidden">
+      <div id="the-end-text" aria-label="THE END"></div>
+      <div class="end-actions">
+        <button id="btn-end-coven" class="ritual-btn">THE COVEN // TEAM</button>
+        <button id="btn-end-return" class="ritual-btn primary hidden">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIND PAGE (EXACT 5 GROUP MEMBERS) -->
+  <section id="find-page" class="screen hidden">
+    <div class="find-box">
+      <div class="sigil-tag">&#9768; COUNTER THE CURSE // DEVELOPMENT COVEN</div>
+      <h1 class="curse-title small" data-text="COUNTER THE CURSE">COUNTER THE CURSE</h1>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <h3>Moiz Zaman</h3>
+          <span>F25605137</span>
+        </div>
+        <div class="team-card">
+          <h3>Khadeeja Zeeshan</h3>
+          <span>F25605140</span>
+        </div>
+        <div class="team-card">
+          <h3>Hamza Rashid</h3>
+          <span>F25605154</span>
+        </div>
+        <div class="team-card">
+          <h3>Mir Muhammad Hussain</h3>
+          <span>F25605149</span>
+        </div>
+        <div class="team-card">
+          <h3>Dawood Ahmad Saeedi</h3>
+          <span>F25605104</span>
+        </div>
+      </div>
+
+      <button id="btn-back" class="ritual-btn primary">RETURN</button>
+    </div>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>
